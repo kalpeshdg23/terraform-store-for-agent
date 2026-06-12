@@ -17,24 +17,27 @@ steps:
   inputs:
     provider: azurerm
     command: init
+    workingDirectory: '$(System.DefaultWorkingDirectory)'
     backendServiceArm: sc-agent-deployment
 
     backendAzureRmResourceGroupName: 'rg-tfstate'
     backendAzureRmStorageAccountName: 'kstfstate0012393'
     backendAzureRmContainerName: 'tfstate'
     backendAzureRmKey: 'agent.tfstate'
-
+    
 - task: TerraformTaskV4@4
   displayName: Terraform Validate
   inputs:
     provider: azurerm
     command: validate
+    workingDirectory: '$(System.DefaultWorkingDirectory)'
 
 - task: TerraformTaskV4@4
   displayName: Terraform Plan
   inputs:
     provider: azurerm
     command: plan
+    workingDirectory: '$(System.DefaultWorkingDirectory)'
     environmentServiceNameAzureRM: sc-agent-deployment
    
 - task: TerraformTaskV4@4
@@ -42,4 +45,5 @@ steps:
   inputs:
     provider: azurerm
     command: apply
+    workingDirectory: '$(System.DefaultWorkingDirectory)'
     environmentServiceNameAzureRM: sc-agent-deployment
