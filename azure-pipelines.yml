@@ -19,6 +19,11 @@ steps:
     command: init
     backendServiceArm: sc-agent-deployment
 
+    backendAzureRmResourceGroupName: 'rg-tfstate'
+    backendAzureRmStorageAccountName: 'kstfstate0012393'
+    backendAzureRmContainerName: 'tfstate'
+    backendAzureRmKey: 'agent.tfstate'
+
 - task: TerraformTaskV4@4
   displayName: Terraform Validate
   inputs:
