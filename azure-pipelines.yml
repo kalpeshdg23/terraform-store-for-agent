@@ -12,15 +12,6 @@ steps:
   inputs:
     terraformVersion: '1.10.5'
 
-- script: |
-    echo "PwD:"
-    pwd
-    echo "FILES:"
-    find .
-    echo "storage-test.tf:"
-    cat storage-test.tf
-  displayName: Debug Terraform Files
-
 - task: TerraformTaskV4@4
   displayName: Terraform Init
   inputs:
